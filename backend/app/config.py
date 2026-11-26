@@ -15,8 +15,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 DEFAULT_FRONTEND = BACKEND_DIR.parent / "frontend"
 DEFAULT_DB = f"sqlite:///{(BACKEND_DIR / 'data' / 'langkah.db').as_posix()}"
 
-# Asal (origin) server lokal + aplikasi Android (Capacitor).
-DEFAULT_CORS = "http://localhost:8000,http://127.0.0.1:8000,https://localhost,capacitor://localhost,http://localhost"
+# Asal (origin) GitHub Pages + server lokal + aplikasi Android (Capacitor).
+DEFAULT_CORS = "https://naufa-arch.github.io,http://localhost:8000,http://127.0.0.1:8000,https://localhost,capacitor://localhost,http://localhost"
 
 
 class Settings(BaseSettings):
