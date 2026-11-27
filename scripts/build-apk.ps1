@@ -8,6 +8,12 @@ Set-Location $root
 function Step($msg) { Write-Host ''; Write-Host "==> $msg" -ForegroundColor Cyan }
 function Fail($msg) { Write-Host ''; Write-Host "GAGAL: $msg" -ForegroundColor Red; exit 1 }
 
+# Alat portable (tanpa admin) di %LOCALAPPDATA%\LangkahTools dipakai bila ada.
+$tools = Join-Path $env:LOCALAPPDATA 'LangkahTools'
+if (Test-Path "$tools\node\node.exe") { $env:Path = "$tools\node;$env:Path" }
+if (-not $env:JAVA_HOME -and (Test-Path "$tools\jdk\bin\java.exe")) { $env:JAVA_HOME = "$tools\jdk" }
+if (-not $env:ANDROID_HOME -and (Test-Path "$tools\android-sdk")) { $env:ANDROID_HOME = "$tools\android-sdk" }
+
 Step 'Memeriksa Node.js'
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Fail 'Node.js belum terpasang. Jalankan: winget install OpenJS.NodeJS.LTS  lalu tutup & buka ulang VS Code.' }
 node -v
