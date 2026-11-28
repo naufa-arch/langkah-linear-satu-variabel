@@ -20,6 +20,13 @@ __pycache__/
 .env.*
 !.env.example
 
+.env
+**/.env
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+
 # Editor / OS
 .vscode/*
 !.vscode/extensions.json
