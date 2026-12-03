@@ -10,6 +10,7 @@ os.environ["RESEARCHER_PASSWORD"] = "sandi-uji"
 os.environ["JWT_SECRET"] = "rahasia-uji-yang-cukup-panjang-untuk-hs256"
 os.environ["DEEPSEEK_API_KEY"] = "kunci-palsu-untuk-tes"
 os.environ["GEMINI_API_KEY"] = ""
+os.environ["AI_PROVIDER"] = "auto"  # jangan terpengaruh AI_PROVIDER di .env laptop
 os.environ["AI_REQUESTS_PER_MINUTE"] = "1000"
 
 from app.db import run_migrations  # noqa: E402

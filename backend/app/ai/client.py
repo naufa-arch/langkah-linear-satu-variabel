@@ -40,15 +40,30 @@ def active_provider(s: Settings) -> Provider | None:
     return None
 
 
+def _provider_detail(res: httpx.Response) -> str:
+    """Pesan singkat dari penyedia AI (tidak memuat kunci API), untuk membantu mencari masalah."""
+    try:
+        err = res.json().get("error", {})
+        msg = err.get("message", "") if isinstance(err, dict) else str(err)
+    except (ValueError, AttributeError):
+        msg = res.text
+    return " ".join(str(msg).split())[:200]
+
+
 def _error_message(res: httpx.Response) -> str:
     code = res.status_code
-    if code in (401, 403):
-        return "Kunci API ditolak penyedia AI (periksa kunci di .env)."
+    detail = _provider_detail(res)
+    low = detail.lower()
+    if code in (401, 403) or "api key not valid" in low or "api_key_invalid" in low:
+        return "Kunci API ditolak penyedia AI (periksa kunci di .env atau di Environment server)."
+    if "location is not supported" in low:
+        return "Penyedia AI tidak melayani lokasi server ini. Pakai DeepSeek atau ganti region."
     if code == 402:
         return "Saldo/kuota akun AI habis."
     if code == 429:
         return "Terlalu banyak permintaan ke AI. Tunggu sebentar."
-    return f"Penyedia AI mengembalikan kode {code}."
+    suffix = f" ({detail})" if detail else ""
+    return f"Penyedia AI mengembalikan kode {code}.{suffix}"
 
 
 async def chat(

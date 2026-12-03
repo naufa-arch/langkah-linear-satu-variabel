@@ -146,3 +146,20 @@ def test_ai_error_message_is_friendly(monkeypatch) -> None:
     res = client.post("/api/v1/ai/chat", json={"messages": [{"role": "user", "content": "hai"}]})
     assert res.status_code == 502
     assert res.json()["detail"] == "Saldo/kuota akun AI habis."
+
+
+def test_error_message_explains_provider_400() -> None:
+    import httpx
+
+    req = httpx.Request("POST", "https://ai.test")
+
+    def res(code: int, msg: str) -> httpx.Response:
+        return httpx.Response(code, json={"error": {"message": msg}}, request=req)
+
+    bad_key = ai_client._error_message(res(400, "API key not valid. Please pass a valid API key."))
+    assert "Kunci API ditolak" in bad_key
+    region = ai_client._error_message(res(400, "User location is not supported for the API use."))
+    assert "lokasi server" in region
+    other = ai_client._error_message(res(400, "Invalid value at 'generation_config'"))
+    assert "kode 400" in other and "generation_config" in other
+    assert ai_client._error_message(httpx.Response(400, text="", request=req)).endswith("kode 400.")
