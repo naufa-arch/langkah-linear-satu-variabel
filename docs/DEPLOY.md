@@ -60,4 +60,5 @@ Jika muncul jendela login GitHub, masuk dan izinkan.
 - Progres siswa tetap tersimpan di HP (per kode siswa) dan dikirim ke server saat online; pengiriman ulang tidak membuat data ganda.
 - **Jangan** memakai SQLite di Render gratis karena datanya bisa hilang (ARCHITECTURE §7). Di laptop, SQLite dipakai otomatis
   (`backend/data/langkah.db`).
-- Region diatur ke Singapura (`render.yaml`) agar cepat dari Indonesia.
+- Region diatur ke Oregon (AS) di `render.yaml`, karena Gemini menolak server Render di Singapura
+  ("lokasi tidak didukung"). Region layanan tidak bisa diubah: untuk pindah, hapus layanan lalu buat ulang lewat Blueprint.

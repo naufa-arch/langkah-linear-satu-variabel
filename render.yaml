@@ -5,7 +5,8 @@ services:
     name: langkah-linear
     runtime: python
     plan: free
-    region: singapore
+    # Oregon (AS): Gemini menolak server Render di Singapura ("lokasi tidak didukung").
+    region: oregon
     buildCommand: cd backend && pip install uv && uv sync --frozen --no-dev
     # migrasi basis data dijalankan otomatis saat server menyala (app/main.py)
     startCommand: cd backend && uv run --frozen --no-dev uvicorn app.main:app --host 0.0.0.0 --port $PORT
