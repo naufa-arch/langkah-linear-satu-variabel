@@ -1,0 +1,70 @@
+# Membangun APK Android di server GitHub, lalu menaruhnya di halaman Releases.
+# Link unduhan tetap (selalu versi terbaru):
+#   https://github.com/naufa-arch/langkah-linear-satu-variabel/releases/latest/download/LangkahLinear.apk
+# Jalan otomatis setiap push ke main, atau manual: tab Actions > Build APK Android > Run workflow.
+name: Build APK Android
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Pasang Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Pasang Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Pasang paket Capacitor
+        run: npm ci
+
+      - name: Buat ikon & splash screen
+        run: npm run android:assets || echo "Ikon gagal dibuat, memakai ikon bawaan."
+
+      - name: Salin frontend ke proyek Android
+        run: npx cap sync android
+
+      - name: Bangun APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          mkdir -p ../dist
+          cp app/build/outputs/apk/debug/app-debug.apk ../dist/LangkahLinear.apk
+
+      - name: Terbitkan di Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Langkah Linear APK (build ${{ github.run_number }})
+          make_latest: true
+          files: dist/LangkahLinear.apk
+          body: |
+            APK Android Langkah Linear, dibuat otomatis dari commit ${{ github.sha }}.
+
+            Cara pasang: unduh LangkahLinear.apk di HP, buka, lalu izinkan "Instal dari sumber ini".
+            Jika muncul "Aplikasi tidak terpasang", hapus dulu versi lama dari HP, lalu pasang lagi.
