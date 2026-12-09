@@ -51,6 +51,16 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def _revalidate_frontend(request: Request, call_next):
+    """Berkas frontend selalu dicek ulang (ETag → 304 bila tidak berubah), agar setelah aplikasi
+    diperbarui peramban tidak memakai CSS/JS lama dari cache. Offline ditangani service worker."""
+    response = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
+
 @app.get("/api/v1/health")
 def health() -> dict[str, str | bool]:
     """Dipakai frontend & hosting untuk memeriksa apakah server hidup."""

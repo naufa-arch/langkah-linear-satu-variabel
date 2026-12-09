@@ -82,3 +82,13 @@ def test_routes_exist_for_modules() -> None:
     modules = (FRONTEND / "src/content/modules.js").read_text(encoding="utf-8")
     for route in re.findall(r"route: '#/([\w-]+)", modules):
         assert f"'{route}'" in main, f"rute #{route} belum terdaftar di main.js"
+
+
+def test_frontend_files_are_revalidated() -> None:
+    # agar pembaruan tampilan langsung terpakai (tidak tertahan cache peramban)
+    res = client.get("/src/styles/ui.css")
+    assert res.status_code == 200
+    assert res.headers["cache-control"] == "no-cache"
+    etag = res.headers["etag"]
+    assert client.get("/src/styles/ui.css", headers={"If-None-Match": etag}).status_code == 304
+    assert "no-cache" not in client.get("/api/v1/health").headers.get("cache-control", "")
