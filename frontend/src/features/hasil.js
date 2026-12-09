@@ -7,6 +7,7 @@ import { MODULES } from '../content/modules.js';
 import { fmtStatement } from '../math/linear.js';
 import { overallProgress, badges } from '../math/progress.js';
 import { icon } from '../components/icons.js';
+import { trophyArt, numberLineArt } from '../components/illustrations.js';
 import { ring, minibar, badgeCard, fmtDate, downloadText, toast } from '../components/ui.js';
 import { badgeContext } from './home.js';
 
@@ -73,7 +74,7 @@ export function mount(el) {
       ${atts.length ? `<ul class="rows" id="atts">${atts.map((a) => `<li><a href="#/evaluasi/hasil/${a.id}"><span class="r-ic">${icon('medal', 18)}</span>
         <span class="r-main"><b>${KIND_LABEL[a.kind] || a.kind}</b><small>${fmtDate(a.submittedAt)}</small></span>
         <span class="r-end" data-score="${a.id}">${typeof a.total === 'number' ? `<b>${a.total}/${a.max}</b>` : a.sent ? 'menunggu dinilai' : 'belum terkirim'}</span></a></li>`).join('')}</ul>`
-        : `<div class="empty-state">${icon('clipboard', 36)}<p>Belum ada tes yang dikumpulkan.</p></div>`}
+        : `<div class="empty-state">${numberLineArt()}<p>Belum ada tes yang dikumpulkan.</p></div>`}
 
       <div class="section-title"><h3>${icon(navigator.onLine ? 'cloud' : 'cloudoff', 18)} Pengiriman data</h3></div>
       <div class="card"><p class="score-head"><span>${sy.pending ? `${sy.pending} catatan menunggu dikirim` : 'Semua data sudah terkirim'}</span><span class="status-dot ${sy.pending ? 'off' : 'on'}"></span></p>
@@ -91,7 +92,8 @@ export function mount(el) {
     el.innerHTML = `<div class="screen">
       <div class="card" style="flex-direction:row;align-items:center;gap:14px">${ring(prog.pct, { dark: true, label: 'selesai' })}
         <div><p class="eyebrow">${esc(s.studentCode)}${s.classCode ? ' · ' + esc(s.classCode) : ''}</p><h2>${prog.done} dari ${prog.total} aktivitas</h2>
-          <p class="muted">${bs.filter((b) => b.earned).length} dari ${bs.length} lencana diraih</p></div></div>
+          <p class="muted">${bs.filter((b) => b.earned).length} dari ${bs.length} lencana diraih</p></div>
+        <div class="hasil-art">${trophyArt()}</div></div>
       <div class="segtabs" role="group" aria-label="Bagian">${[['ringkasan', 'Ringkasan'], ['lencana', 'Lencana'], ['riwayat', 'Riwayat']].map(([k, v]) => `<button type="button" data-view="${k}" aria-pressed="${view === k}">${v}</button>`).join('')}</div>
       ${view === 'ringkasan' ? summary() : view === 'lencana'
         ? `<div class="badges">${bs.map(badgeCard).join('')}</div>`

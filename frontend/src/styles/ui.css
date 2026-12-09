@@ -381,3 +381,114 @@ body { --main-w: 560px; }
   .toast { bottom: 24px; }
 }
 @media (max-width: 359px) { .stats { grid-template-columns: 1fr 1fr; } .badges { grid-template-columns: repeat(2, 1fr); } .rmt-steps span { font-size: 0; } }
+
+/* ---------- tema warna v1.3: latar berwarna lembut, sidebar biru, warna identitas modul ----------
+   Warna hanya di "bingkai" aplikasi. Notasi matematika tetap: x biru, konstanta ungu, tanda oranye.
+   Kartu soal di layar belajar tetap polos agar kontras tinggi (DESIGN P5). */
+body {
+  background:
+    radial-gradient(900px 520px at 105% -8%, var(--glow-1) 0%, transparent 62%),
+    radial-gradient(760px 480px at -12% 108%, var(--glow-2) 0%, transparent 60%),
+    radial-gradient(620px 420px at 40% 45%, var(--glow-3) 0%, transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
+}
+.tone-1 { --tone: var(--t1); --tone-bg: var(--t1-bg); } .tone-2 { --tone: var(--t2); --tone-bg: var(--t2-bg); }
+.tone-3 { --tone: var(--t3); --tone-bg: var(--t3-bg); } .tone-4 { --tone: var(--t4); --tone-bg: var(--t4-bg); }
+.tone-5 { --tone: var(--t5); --tone-bg: var(--t5-bg); } .tone-6 { --tone: var(--t6); --tone-bg: var(--t6-bg); }
+.tone-7 { --tone: var(--t7); --tone-bg: var(--t7-bg); } .tone-8 { --tone: var(--t8); --tone-bg: var(--t8-bg); }
+.module[class*="tone-"] { border-left: 5px solid var(--tone); background: linear-gradient(100deg, color-mix(in srgb, var(--tone-bg) 70%, var(--surface)) 0%, var(--surface) 55%); }
+.module[class*="tone-"] .module-head .m-ic { background: var(--tone); color: var(--surface); }
+.module[class*="tone-"] .module-head h3 { color: var(--text); }
+.module[class*="tone-"] .module-state { color: var(--tone); font-weight: 700; }
+.module[class*="tone-"] .minibar { background: color-mix(in srgb, var(--tone-bg) 80%, var(--stage)); }
+.module[class*="tone-"] .minibar i { background: var(--tone); }
+.module[class*="tone-"] .act { background: color-mix(in srgb, var(--tone-bg) 45%, var(--surface)); }
+.module.done[class*="tone-"] .module-head .m-ic { background: var(--ok); }
+
+/* kartu menu: latar bergradasi sesuai warna ikonnya */
+.tile { --tone: var(--primary); --tone-bg: var(--primary-soft); background: linear-gradient(150deg, var(--tone-bg) 0%, var(--surface) 72%); border-color: color-mix(in srgb, var(--tone) 18%, transparent); }
+.tile.c2 { --tone: var(--sign); --tone-bg: var(--sign-bg); } .tile.c3 { --tone: var(--ok); --tone-bg: var(--ok-bg); }
+.tile.c4 { --tone: var(--t3); --tone-bg: var(--t3-bg); } .tile.c5 { --tone: var(--teal); --tone-bg: var(--teal-bg); }
+.tile.c6 { --tone: var(--gold); --tone-bg: var(--gold-bg); }
+.tile .t-ic { background: var(--tone); color: var(--surface); box-shadow: 0 6px 14px color-mix(in srgb, var(--tone) 30%, transparent); }
+.tile.c4 .t-ic { background: var(--grad); }
+
+/* statistik berwarna */
+.stats .stat:nth-child(1) { background: linear-gradient(160deg, var(--t1-bg), var(--surface) 80%); }
+.stats .stat:nth-child(2) { background: linear-gradient(160deg, var(--sign-bg), var(--surface) 80%); }
+.stats .stat:nth-child(3) { background: linear-gradient(160deg, var(--ok-bg), var(--surface) 80%); }
+
+/* kartu rekomendasi & judul bagian */
+.next-card { background: linear-gradient(110deg, var(--teal-bg) 0%, var(--surface) 60%); border-color: color-mix(in srgb, var(--teal) 25%, transparent); }
+.next-card .n-ic { background: var(--teal); color: var(--surface); }
+.section-title h3::before { content: ""; width: 6px; height: 18px; border-radius: 3px; background: var(--grad); flex: none; }
+.badge-card { background: linear-gradient(170deg, var(--surface-2), var(--surface)); }
+.badge-card.earned { background: linear-gradient(170deg, var(--gold-bg), var(--surface) 75%); border-color: color-mix(in srgb, var(--gold) 35%, transparent); }
+.card.soft { background: linear-gradient(135deg, var(--t1-bg) 0%, var(--t3-bg) 60%, var(--t2-bg) 100%); }
+
+/* bilah judul & navigasi */
+.appbar h1 { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tabbar a[aria-current]::before { background: var(--grad); opacity: .16; }
+@media (min-width: 1024px) {
+  .tabbar { background: var(--side-grad); border-right: 0; }
+  .side-brand { border-bottom-color: rgba(255, 255, 255, .16); }
+  .side-brand b { color: #fff; } .side-brand small { color: rgba(255, 255, 255, .7); }
+  .side-brand img { box-shadow: 0 0 0 2px rgba(255, 255, 255, .35); }
+  .tabbar a, .tabbar .side-only { color: rgba(255, 255, 255, .78); }
+  .tabbar a[aria-current] { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 3px 0 0 #fff; }
+  .tabbar a:hover:not([aria-current]) { background: rgba(255, 255, 255, .09); color: #fff; }
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .appbar h1 { background-image: linear-gradient(135deg, #A9C2FF, #CBBFFF); } }
+:root[data-theme="dark"] .appbar h1 { background-image: linear-gradient(135deg, #A9C2FF, #CBBFFF); }
+
+/* ---------- ilustrasi (components/illustrations.js) ---------- */
+.il { display: block; width: 100%; height: auto; overflow: visible; }
+.il text { font-family: var(--font); text-anchor: middle; }
+.il-var { fill: var(--var); } .il-const { fill: var(--const); } .il-sign { fill: var(--sign); }
+.il-var-t { fill: var(--on-var); font: italic 700 10px var(--font); } .il-var-t.big { font-size: 15px; }
+.il-sign-t { fill: #fff; font: 700 16px var(--font); }
+.il-metal { fill: var(--metal); } .il-shadow { fill: color-mix(in srgb, var(--text) 10%, transparent); }
+.il-line { stroke: var(--metal); stroke-width: 2; fill: none; stroke-linecap: round; }
+.il-axis { stroke: var(--axis); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+.il-ray { stroke: var(--var); stroke-width: 6; stroke-linecap: round; }
+.il-open { fill: var(--surface); stroke: var(--var); stroke-width: 3; } .il-dot { fill: var(--var); }
+.il-num { fill: var(--muted); font-size: 11px; }
+.il-pill { fill: var(--surface); stroke: var(--line); }
+.il-eq { font: 700 15px var(--font); fill: var(--text); } .il-v { fill: var(--var); font-style: italic; } .il-k { fill: var(--const); } .il-s { fill: var(--sign); }
+.il-card { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.il-grad { fill: var(--primary); } .il-light { fill: var(--on-primary); font: 700 11px var(--font); text-anchor: middle; }
+.il-spark { fill: var(--gold); } .il-spark.s2 { fill: var(--t5); }
+.il-soft-l { stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+.il-gold { fill: #F2B84B; } .il-gold-d { fill: #D9932B; stroke: #D9932B; } .il-star { fill: #fff; }
+.il .c1 { fill: var(--t1); } .il .c2 { fill: var(--t5); } .il .c3 { fill: var(--t2); } .il .c4 { fill: var(--t6); } .il .c5 { fill: var(--t3); }
+/* versi di atas latar gradasi biru (hero) */
+.il.on-dark .il-metal { fill: rgba(255, 255, 255, .88); } .il.on-dark .il-line { stroke: rgba(255, 255, 255, .7); }
+.il.on-dark .il-var { fill: #fff; } .il.on-dark .il-var-t { fill: #2457C5; } .il.on-dark .il-const { fill: #CFC4FF; }
+.il.on-dark .il-sign { fill: #FDBA74; } .il.on-dark .il-shadow { fill: rgba(0, 0, 0, .14); }
+
+.hero-art { display: none; }
+@media (min-width: 560px) {
+  .home .hero { grid-template-columns: 1fr auto auto; }
+  .hero-art { display: block; width: 190px; }
+  .home .hero .quote { grid-column: 1 / -1; }
+}
+.art-card { display: grid; grid-template-columns: 1fr 108px; gap: 12px; align-items: center; }
+.art-card > .il { width: 108px; }
+@media (min-width: 560px) { .art-card { grid-template-columns: 1fr 150px; } .art-card > .il { width: 150px; } }
+.art-center { width: min(220px, 70%); margin: 4px auto 0; }
+.empty-state .il { width: 150px; opacity: .95; }
+.art-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.art-text > * { margin: 0; }
+.hasil-art { width: 92px; margin-left: auto; flex: none; }
+.tutor-art { width: min(260px, 80%); margin: 2px auto -4px; }
+@media (max-width: 380px) { .hasil-art { display: none; } }
+/* hero beranda: HP = teks|cincin, lalu gambar, lalu motivasi; layar ≥ 560 px = teks|gambar|cincin */
+.home .hero { grid-template-areas: "text ring" "art art" "quote quote"; }
+.home .hero > div:first-child { grid-area: text; } .home .hero .ring { grid-area: ring; }
+.home .hero .hero-art { display: block; grid-area: art; width: 170px; justify-self: center; margin: -6px 0 -8px; }
+.home .hero .quote { grid-area: quote; }
+@media (min-width: 560px) {
+  .home .hero { grid-template-columns: 1fr auto auto; grid-template-areas: "text art ring" "quote quote quote"; }
+  .home .hero .hero-art { width: 190px; margin: 0; }
+}

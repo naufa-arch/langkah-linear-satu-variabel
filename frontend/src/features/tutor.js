@@ -5,6 +5,7 @@ import { esc } from '../lib/dom.js';
 import { api } from '../lib/api.js';
 import { renderMd } from '../lib/md.js';
 import { icon } from '../components/icons.js';
+import { tutorArt } from '../components/illustrations.js';
 import { aiStatus } from '../components/ui.js';
 
 export const title = 'Tutor AI';
@@ -65,6 +66,7 @@ export function mount(el) {
       ${modeTabs()}
       ${statusLine()}
       ${state.label ? `<div class="ctx">${icon('pencil', 18)}<span class="t"><b>Soal:</b> ${esc(state.label)}</span><button type="button" data-act="clearctx" aria-label="Hapus konteks soal">${icon('x', 18)}</button></div>` : ''}
+      ${state.msgs.length === 0 ? `<div class="tutor-art">${tutorArt()}</div>` : ''}
       <div class="chat" id="chat" aria-live="polite">
         <div class="bubble ai"><span class="who">${icon('spark', 14)} Tutor Langkah</span>${renderMd(m.hello)}</div>
         ${state.msgs.map((x) => x.role === 'note'

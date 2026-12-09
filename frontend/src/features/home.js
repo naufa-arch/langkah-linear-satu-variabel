@@ -6,6 +6,7 @@ import { esc } from '../lib/dom.js';
 import { MODULES } from '../content/modules.js';
 import { motivasiHariIni } from '../content/motivasi.js';
 import { icon } from '../components/icons.js';
+import { scaleArt } from '../components/illustrations.js';
 import { ring, minibar, badgeCard } from '../components/ui.js';
 import { practiceStats, overallProgress, streakDays, badges, recommend, moduleProgress } from '../math/progress.js';
 
@@ -57,7 +58,7 @@ function moduleCard(m, i, openId) {
     if (!a.route) return `<li><span class="act soon"><span class="dot"></span><span class="lbl">${esc(a.label)}</span><span class="badge">segera</span></span></li>`;
     return `<li><a class="act${isDone ? ' done' : ''}" href="${a.route}"><span class="dot">${isDone ? '✓' : ''}</span><span class="lbl">${esc(a.label)}</span><span aria-hidden="true">›</span></a></li>`;
   }).join('');
-  return `<li><details class="module${done ? ' done' : ''}"${m.id === openId ? ' open' : ''}>
+  return `<li><details class="module tone-${(i % 8) + 1}${done ? ' done' : ''}"${m.id === openId ? ' open' : ''}>
     <summary><div class="module-head"><span class="m-ic">${done ? icon('check', 18) : icon(m.icon || 'book', 18)}</span><h3>${i + 1}. ${esc(m.title)}</h3><span class="module-state">${doneCount}/${ready.length}${done ? ' · selesai' : ''}</span></div>
       ${minibar(ready.length ? Math.round((100 * doneCount) / ready.length) : 0)}</summary>
     <ul class="acts">${acts}</ul></details></li>`;
@@ -91,6 +92,7 @@ export function mount(el) {
       <div><p class="eyebrow">${greeting()} · ${esc(s.studentCode)}${s.classCode ? ' · ' + esc(s.classCode) : ''}</p>
         <h2>${prog.pct === 0 ? 'Yuk, mulai langkah pertamamu!' : prog.pct === 100 ? 'Hebat, semua aktivitas selesai!' : 'Lanjutkan belajarmu, ya!'}</h2>
         <p>${prog.done} dari ${prog.total} aktivitas selesai · ${earned} lencana</p></div>
+      <div class="hero-art">${scaleArt('on-dark')}</div>
       ${ring(prog.pct, { label: 'selesai' })}
       <p class="quote">${icon('bulb', 16)}<span>${esc(motivasiHariIni())}</span></p>
     </section>

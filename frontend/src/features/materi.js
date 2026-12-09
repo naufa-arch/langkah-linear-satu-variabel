@@ -6,6 +6,7 @@ import { numberLineSVG, numberLineLegend } from '../components/numberline.js';
 import { esc } from '../lib/dom.js';
 import * as store from '../lib/store.js';
 import { icon } from '../components/icons.js';
+import { bookArt } from '../components/illustrations.js';
 import { minibar } from '../components/ui.js';
 
 export const title = 'Materi';
@@ -16,10 +17,10 @@ const lessonDone = (id) => store.isDone(`materi-${id}`);
 
 function renderIndex(el) {
   el.innerHTML = `<div class="screen">
-    <div class="card soft"><h3>${icon('book', 20)} Pahami dulu, sedikit demi sedikit</h3>
+    <div class="card soft art-card"><div class="art-text"><h3>${icon('book', 20)} Pahami dulu, sedikit demi sedikit</h3>
       <p class="muted">Setiap subbab berisi beberapa layar pendek dan ditutup satu pertanyaan cek pemahaman.</p>
-      <a class="btn soft small" href="#/tutor">${icon('spark', 18)} Belum paham? Minta Tutor AI menjelaskan</a></div>
-    ${CHAPTERS.map((c, ci) => `<section class="module"><div class="module-head"><span class="m-ic">${icon(['scale', 'numline', 'layers'][ci] || 'book', 18)}</span><h3>${esc(c.title)}</h3>
+      <a class="btn soft small" href="#/tutor">${icon('spark', 18)} Belum paham? Minta Tutor AI menjelaskan</a></div>${bookArt()}</div>
+    ${CHAPTERS.map((c, ci) => `<section class="module tone-${[3, 4, 5][ci] || 1}"><div class="module-head"><span class="m-ic">${icon(['scale', 'numline', 'layers'][ci] || 'book', 18)}</span><h3>${esc(c.title)}</h3>
       <span class="module-state">${c.lessons.filter((l) => lessonDone(l.id)).length}/${c.lessons.length}</span></div>
       ${minibar(Math.round((100 * c.lessons.filter((l) => lessonDone(l.id)).length) / c.lessons.length))}
       <ul class="acts">${c.lessons.map((l, i) => `<li><a class="act${lessonDone(l.id) ? ' done' : ''}" href="#/materi/${l.id}">

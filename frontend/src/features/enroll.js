@@ -1,6 +1,7 @@
 import * as store from '../lib/store.js';
 import { esc } from '../lib/dom.js';
 import { icon } from '../components/icons.js';
+import { scaleArt } from '../components/illustrations.js';
 
 export const title = 'Selamat datang';
 export const nav = false;
@@ -11,7 +12,8 @@ export function mount(el) {
   const s = store.get();
   el.innerHTML = `<form class="screen" id="enroll" novalidate>
     <div class="enroll-hero"><img class="logo" src="icons/icon-192.png" alt="" width="84" height="84">
-      <p class="eyebrow">Langkah Linear</p><h2>Belajar persamaan & pertidaksamaan, selangkah demi selangkah</h2></div>
+      <p class="eyebrow">Langkah Linear</p><h2>Belajar persamaan & pertidaksamaan, selangkah demi selangkah</h2>
+      <div class="art-center">${scaleArt()}</div></div>
     <ul class="feature-list">
       <li>${icon('book', 22)}Materi bertahap</li>
       <li>${icon('spark', 22)}Tutor AI</li>
