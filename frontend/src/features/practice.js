@@ -67,24 +67,26 @@ export function mount(el) {
     const showSteps = !ok && attempts >= 3;
     const canCheck = input !== '' && input !== '-' && rel !== null && !ok;
     const nl = ok && p.type === 'PtLSV' ? numberLineSVG(toInterval(sol.rel, sol.value)) + numberLineLegend() : '';
-    el.innerHTML = `<div class="screen">
-      <div class="chips" role="group" aria-label="Tingkat">${Object.entries(LEVEL_LABEL).map(([k, v]) => `<button class="chip-btn" type="button" data-level="${k}" aria-pressed="${level === k}">${v}</button>`).join('')}</div>
-      <div class="chips" role="group" aria-label="Jenis soal">${Object.entries(TYPE_LABEL).map(([k, v]) => `<button class="chip-btn" type="button" data-type="${k}" aria-pressed="${type === k}">${v}</button>`).join('')}</div>
+    // tombol bantuan diletakkan tepat di bawah umpan balik agar tidak terlewat (P4: dekatkan yang berhubungan)
+    const helpRow = `<div class="row2">
+        ${result === 'no' && lastAnswer ? `<button class="btn soft small" type="button" data-act="analyze">${icon('spark', 18)} Kenapa salah? (AI)</button>`
+          : `<button class="btn soft small" type="button" data-act="tutor">${icon('spark', 18)} Tanya Tutor AI</button>`}
+        <button class="btn small" type="button" data-act="discuss" ${ok || showSteps || attempts >= 1 ? '' : 'disabled'}>${icon('steps', 18)} Pembahasan</button>
+      </div>`;
+    el.innerHTML = `<div class="screen practice">
+      <div class="segtabs" role="group" aria-label="Tingkat">${Object.entries(LEVEL_LABEL).map(([k, v]) => `<button type="button" data-level="${k}" aria-pressed="${level === k}">${v}</button>`).join('')}</div>
+      <div class="segtabs" role="group" aria-label="Jenis soal">${Object.entries(TYPE_LABEL).map(([k, v]) => `<button type="button" data-type="${k}" aria-pressed="${type === k}">${v}</button>`).join('')}</div>
       <p class="tally"><span>Benar <b>${score.correct}</b></span><span>Dicoba <b>${score.tried}</b></span><span>Beruntun <b>${score.streak}</b></span></p>
       <div class="eq sticky"><span class="eq-label">Selesaikan ${p.type === 'PLSV' ? 'persamaan' : 'pertidaksamaan'} ini</span><div class="eq-main">${statementHTML(p)}</div></div>
       <div class="eq answer"><span class="eq-label">Jawabanmu</span>${answerHTML()}</div>
-      ${result ? `<p class="fb" data-tone="${ok ? 'ok' : 'warn'}" aria-live="polite"><span class="ic">${ok ? '✓' : '!'}</span><span class="t">${lastMsg}</span></p>` : ''}
+      ${result ? `<p class="fb" data-tone="${ok ? 'ok' : 'warn'}" aria-live="polite"><span class="ic">${ok ? '✓' : '!'}</span><span class="t">${lastMsg}</span></p>${helpRow}` : ''}
       ${nl}
       ${showSteps ? `<div class="hintbox"><p><b>Langkah penyelesaian</b></p><ol class="steps">${sol.steps.map((x) => `<li class="step${x.flipped ? ' flipped' : ''}"><div class="eq-line">${statementHTML(x.after)}</div><p class="why">${x.reason}</p></li>`).join('')}</ol></div>` : hintHTML()}
       ${ok && suggestion ? `<div class="card soft"><p><b>${suggestion.reason === 'naik' ? '🎉 Kamu siap naik tingkat!' : 'Coba tingkat yang lebih ringan dulu'}</b></p>
         <p class="muted">${suggestion.reason === 'naik' ? 'Jawabanmu banyak yang tepat tanpa petunjuk.' : 'Latihan dasar akan membantumu lebih yakin.'}</p>
         <button class="btn soft small" type="button" data-level="${suggestion.level}">Pindah ke tingkat ${LEVEL_LABEL[suggestion.level]}</button></div>` : ''}
       ${ok ? '' : keypad()}
-      <div class="row2">
-        ${result === 'no' && lastAnswer ? `<button class="btn soft small" type="button" data-act="analyze">${icon('spark', 18)} Kenapa salah? (AI)</button>`
-          : `<button class="btn soft small" type="button" data-act="tutor">${icon('spark', 18)} Tanya Tutor AI</button>`}
-        <button class="btn small" type="button" data-act="discuss" ${ok || showSteps || attempts >= 1 ? '' : 'disabled'}>${icon('steps', 18)} Pembahasan</button>
-      </div>
+      ${result ? '' : helpRow}
       <div class="bottombar">
         ${ok ? '<button class="btn" type="button" data-act="twin">Soal mirip</button><button class="btn primary" type="button" data-act="new">Soal berikutnya ▶</button>'
              : showSteps ? '<button class="btn" type="button" data-act="new">Lewati</button><button class="btn primary" type="button" data-act="twin">Coba soal kembar ▶</button>'
