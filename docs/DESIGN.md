@@ -48,7 +48,10 @@ prinsip Cognitive Load Theory (CLT) atau ke temuan wawancara (T1–T10, lihat [A
 - Persamaan dirender dengan komponen sendiri (`<MathExpr>`), **bukan** KaTeX/MathJax, karena bentuk linear sederhana dan pustaka itu terlalu berat untuk HP kelas bawah.
 
 ### 2.3 Tata letak & sentuhan
-- Satu kolom, lebar maks. konten 560 px (rata tengah di tablet).
+- HP & tablet: satu kolom, lebar maks. konten 560 px (rata tengah di tablet), navigasi di bawah.
+- Laptop (≥ 1024 px, diputuskan pengguna 9 Des 2026): navigasi menjadi **sidebar kiri**. Layar ringkasan
+  (Beranda, daftar Materi, Hasil, Profil) memakai kolom lebar, dan Beranda/Materi tersusun 2 kolom.
+  **Layar belajar tetap satu kolom** (maks. 720 px) agar fokus pada satu ide (P1).
 - Tombol aksi utama menempel di bawah (zona jempol), tinggi ≥ 52 px, lebar penuh.
 - Target sentuh ≥ 48 × 48 dp, jarak antar-target ≥ 8 dp.
 - Ruang aman tepi ≥ 16 px; perhatikan *safe area* (lekukan layar & bilah navigasi Android).

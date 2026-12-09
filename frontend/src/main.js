@@ -28,7 +28,9 @@ const ROUTES = {
 // rute yang boleh dibuka tanpa kode siswa
 const PUBLIC = new Set(['masuk', 'peneliti']);
 // tab navigasi bawah yang menyala untuk setiap rute
-const TAB_OF = { '': 'beranda', materi: 'materi', latihan: 'latihan', pembahasan: 'latihan', tutor: 'tutor', rmt: 'tutor', hasil: 'hasil', evaluasi: 'hasil', profil: 'beranda', pengaturan: 'beranda' };
+const TAB_OF = { '': 'beranda', materi: 'materi', latihan: 'latihan', pembahasan: 'latihan', tutor: 'tutor', rmt: 'tutor', hasil: 'hasil', evaluasi: 'hasil', profil: 'profil', pengaturan: 'profil' };
+// layar ringkasan (bukan layar belajar) yang boleh memakai lebar penuh di laptop/tablet (DESIGN §2.3)
+const WIDE = new Set(['beranda', 'materi', 'hasil', 'profil', 'pengaturan']);
 
 const app = document.getElementById('app');
 const titleEl = document.getElementById('title');
@@ -64,6 +66,7 @@ async function navigate() {
   backEl.href = mod.back || (params.length && name === 'materi' ? '#/materi' : '#/');
   document.body.classList.toggle('has-nav', showNav);
   document.body.dataset.route = name || 'beranda';
+  document.body.classList.toggle('wide', WIDE.has(name || 'beranda') && params.length === 0);
   navEl.hidden = !showNav;
   const tab = mod.tab || TAB_OF[name];
   navEl.querySelectorAll('a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.tab === tab));

@@ -24,6 +24,7 @@ JS_FILES = (
     "components/numberline.js",
     "components/balance2d.js",
     "content/lessons.js",
+    "content/motivasi.js",
 )
 
 
@@ -379,3 +380,63 @@ def test_overall_progress_and_badges(js):
     earned = {x["id"] for x in b if x["earned"]}
     assert {"mulai", "prasyarat", "latih5", "runtun5"} <= earned
     assert "latih20" not in earned and "rmt" not in earned
+
+
+# ---------- rekomendasi beranda ----------
+MODS = [
+    {
+        "id": "m1",
+        "title": "Materi",
+        "acts": [{"id": "bab1", "route": "#/materi/a"}, {"id": "soon", "route": None}],
+    },
+    {
+        "id": "m2",
+        "title": "PLSV",
+        "acts": [
+            {"id": "contoh-PLSV", "route": "#/contoh/plsv"},
+            {"id": "latihan", "route": "#/latihan"},
+        ],
+    },
+]
+
+
+def test_recommend_next_unfinished_and_skips_resume(js):
+    m = json.dumps(MODS)
+    r = js(f"recommend({m}, {{}}, null, 'bab1')")
+    assert r["act"]["id"] == "contoh-PLSV" and r["reason"] == "berikutnya"
+    assert r["module"]["id"] == "m2"
+    # aktivitas tanpa rute (belum dibuat) tidak pernah direkomendasikan
+    r = js(f"recommend({m}, {{bab1: 'done'}}, null, null)")
+    assert r["act"]["id"] == "contoh-PLSV"
+
+
+def test_recommend_review_when_accuracy_low(js):
+    m = json.dumps(MODS)
+    low = json.dumps({"tried": 6, "accuracy": 40})
+    assert js(f"recommend({m}, {{}}, {low}, null)")["reason"] == "ulang"
+    few = json.dumps({"tried": 3, "accuracy": 0})  # terlalu sedikit data: ikuti urutan biasa
+    assert js(f"recommend({m}, {{}}, {few}, null)")["reason"] == "berikutnya"
+
+
+def test_recommend_practice_when_all_done(js):
+    m = json.dumps(MODS)
+    done = json.dumps({"bab1": "done", "contoh-PLSV": "done", "latihan": "done"})
+    r = js(f"recommend({m}, {done}, null, null)")
+    assert r["act"]["id"] == "latihan" and r["reason"] == "latihan"
+    assert js(f"recommend({m}, {done}, null, 'latihan')") is None
+
+
+def test_module_progress(js):
+    m = json.dumps(MODS)
+    r = js(f"moduleProgress({m}, {{'contoh-PLSV': 'done'}}, 'latihan')")
+    assert r == {"id": "m2", "title": "PLSV", "done": 1, "total": 2, "pct": 50}
+    assert js(f"moduleProgress({m}, {{}}, 'tidak-ada')") is None
+
+
+def test_motivasi_changes_daily_and_is_stable(js):
+    a = js("motivasiHariIni(new Date(2026, 11, 9, 7))")
+    assert a == js("motivasiHariIni(new Date(2026, 11, 9, 21))")  # sama sepanjang hari
+    assert a != js("motivasiHariIni(new Date(2026, 11, 10, 7))")  # berganti esok hari
+    assert all(
+        "-" not in m.replace("pelan-pelan", "").replace("benar-benar", "") for m in js("MOTIVASI")
+    )

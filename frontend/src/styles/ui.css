@@ -148,6 +148,38 @@ input.plain { text-transform: none !important; letter-spacing: 0 !important; fon
 .minibar i { display: block; height: 100%; border-radius: 999px; background: var(--grad); transition: width .8s cubic-bezier(.2, .8, .2, 1); }
 .rmt-tag { font-size: 10.5px; font-weight: 700; color: var(--teal); background: var(--teal-bg); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
 
+/* ---------- beranda v1.1: kartu lanjutkan, rekomendasi, peta yang bisa dibuka-tutup ---------- */
+.hero .quote { grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-start; margin: 2px 0 0; padding: 9px 12px; border-radius: 14px; background: rgba(255, 255, 255, .14); font-size: 14px; line-height: 1.4; color: #fff; }
+.hero .quote .ico { margin-top: 2px; opacity: .9; }
+.continue .mod { font-size: 13.5px; opacity: .9; margin-top: 2px; }
+.continue .minibar { margin-top: 8px; background: rgba(255, 255, 255, .25); }
+.continue .minibar i { background: #fff; }
+.next-card { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: var(--radius); padding: 14px 16px; color: var(--text); text-decoration: none; box-shadow: var(--shadow-sm); transition: transform .15s, box-shadow .15s; }
+.next-card:active { transform: scale(.99); }
+@media (hover: hover) { .next-card:hover { box-shadow: var(--shadow); } }
+.next-card .n-ic { width: 42px; height: 42px; flex: none; border-radius: 14px; display: grid; place-items: center; background: var(--teal-bg); color: var(--teal); }
+.next-card .t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.next-card small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
+.next-card b { font-size: 16px; line-height: 1.3; }
+.next-card .why { font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+.next-card .chev { color: var(--muted); font-size: 22px; }
+.home-grid, .home-main, .home-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.home .tiles .tile { min-height: 96px; }
+.small { font-size: 13px; }
+details.module { padding: 0; gap: 0; }
+details.module > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; border-radius: var(--radius); min-height: 56px; }
+details.module > summary::-webkit-details-marker { display: none; }
+details.module > summary .module-head::after { content: "▾"; color: var(--muted); transition: transform .2s; margin-left: 2px; }
+details.module[open] > summary .module-head::after { transform: rotate(180deg); }
+details.module > summary:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
+details.module > .acts { padding: 0 14px 12px; }
+@media (min-width: 1024px) {
+  body.wide .home-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  body.wide .home .hero { padding: 24px 28px; }
+  body.wide .home .hero h2 { font-size: 26px; }
+  body.wide .home .hero .quote { font-size: 15px; }
+}
+
 /* ---------- lencana ---------- */
 .badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .badges.row { display: flex; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; scroll-snap-type: x mandatory; }
@@ -284,4 +316,42 @@ table.data td button { min-height: 36px; }
 .feature-list li { background: var(--surface); border-radius: 14px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 12.5px; color: var(--muted); box-shadow: var(--shadow-sm); }
 .feature-list .ico { color: var(--primary); }
 code { font-size: .92em; background: var(--stage); padding: 1px 5px; border-radius: 6px; }
+
+/* ---------- tata letak responsif (DESIGN §2.3) ----------
+   HP: satu kolom + navigasi bawah. Tablet (≥ 700 px): navigasi mengambang, judul sejajar konten.
+   Laptop (≥ 1024 px): navigasi menjadi sidebar kiri; layar ringkasan (body.wide) memakai kolom lebar,
+   sedangkan layar belajar tetap satu kolom yang nyaman dibaca. */
+body { --main-w: 560px; }
+.side-brand, .tabbar .side-only { display: none; }
+@media (min-width: 700px) {
+  .appbar { padding-left: max(12px, calc((100% - var(--main-w)) / 2)); padding-right: max(12px, calc((100% - var(--main-w)) / 2)); }
+}
+@media (min-width: 1024px) {
+  body { --main-w: 720px; --side-w: 248px; }
+  body.wide { --main-w: 880px; }
+  body.wide:is([data-route="beranda"], [data-route="materi"]) { --main-w: 1100px; }
+  body.wide[data-route="materi"] .screen { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  body.wide[data-route="materi"] .screen > .card.soft { grid-column: 1 / -1; }
+  main#app { max-width: var(--main-w); padding-left: 24px; padding-right: 24px; }
+  body.has-nav { padding-left: var(--side-w); }
+  body.has-nav #settings { visibility: hidden; }
+  .tabbar {
+    top: 0; bottom: 0; left: 0; right: auto; transform: none; width: var(--side-w); height: auto;
+    display: flex; flex-direction: column; gap: 4px; padding: 18px 14px; border: 0; border-radius: 0;
+    border-right: 1px solid var(--line); box-shadow: none; background: var(--surface);
+  }
+  .side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .side-brand img { border-radius: 12px; }
+  .side-brand span { display: flex; flex-direction: column; line-height: 1.25; }
+  .side-brand b { font-size: 16px; color: var(--text); }
+  .side-brand small { font-size: 12px; color: var(--muted); }
+  .tabbar a, .tabbar .side-only { display: flex; flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 14px; min-height: 48px; font-size: 15px; }
+  .tabbar .side-only { margin-top: auto; }
+  .tabbar a[aria-current]::before { display: none; }
+  .tabbar a[aria-current] { background: var(--primary-soft); }
+  .tabbar a:hover:not([aria-current]) { background: var(--surface-2); color: var(--text); }
+  body.has-nav main#app { padding-bottom: 32px; }
+  body.has-nav .bottombar, body.has-nav .composer { bottom: 0; }
+  .toast { bottom: 24px; }
+}
 @media (max-width: 359px) { .stats { grid-template-columns: 1fr 1fr; } .badges { grid-template-columns: repeat(2, 1fr); } .rmt-steps span { font-size: 0; } }

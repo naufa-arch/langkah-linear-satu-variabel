@@ -50,6 +50,31 @@ export function overallProgress(modules, progress) {
   return { done, total: acts.length, pct: acts.length ? Math.round((100 * done) / acts.length) : 0 };
 }
 
+// Rekomendasi aktivitas berikutnya untuk beranda. `skipId` = aktivitas yang sudah ditawarkan di
+// kartu "Lanjutkan" (jangan ditawarkan dua kali). Hasil: { act, module, reason } atau null.
+// reason: 'ulang' (ketepatan latihan rendah → kembali ke contoh bertahap), 'berikutnya' (urutan peta belajar),
+// 'latihan' (semua selesai → perkuat dengan latihan).
+export function recommend(modules, progress, stats, skipId) {
+  const acts = modules.flatMap((m) => m.acts.filter((a) => a.route).map((a) => ({ act: a, module: m })));
+  const pick = (x, reason) => (x ? { act: x.act, module: x.module, reason } : null);
+  if (stats && stats.tried >= 5 && stats.accuracy !== null && stats.accuracy < 60) {
+    const ex = acts.find((x) => x.act.id.startsWith('contoh') && x.act.id !== skipId);
+    if (ex) return pick(ex, 'ulang');
+  }
+  const next = acts.find((x) => progress[x.act.id] !== 'done' && x.act.id !== skipId);
+  if (next) return pick(next, 'berikutnya');
+  return pick(acts.find((x) => x.act.id === 'latihan' && x.act.id !== skipId), 'latihan');
+}
+
+// Modul tempat sebuah aktivitas berada beserta progresnya (untuk kartu "Lanjutkan").
+export function moduleProgress(modules, progress, actId) {
+  const m = modules.find((x) => x.acts.some((a) => a.id === actId));
+  if (!m) return null;
+  const ready = m.acts.filter((a) => a.route);
+  const done = ready.filter((a) => progress[a.id] === 'done').length;
+  return { id: m.id, title: m.title, done, total: ready.length, pct: ready.length ? Math.round((100 * done) / ready.length) : 0 };
+}
+
 // Lencana pencapaian. ctx = { progress, stats, streak, attempts, aiCount, rmtDone }
 export function badges(ctx) {
   const p = ctx.progress || {};

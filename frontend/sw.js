@@ -1,7 +1,7 @@
 // Service worker: simpan semua berkas agar aplikasi jalan offline.
 // Strategi "network-first": jika online pakai versi terbaru, jika offline/lambat pakai salinan.
 // Setiap menambah berkas baru di frontend, tambahkan juga ke PRECACHE (diuji oleh pytest).
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 const CACHE = `langkah-linear-${VERSION}`;
 const PRECACHE = [
   './',
@@ -23,6 +23,7 @@ const PRECACHE = [
   './src/content/lessons.js',
   './src/content/literasi.js',
   './src/content/modules.js',
+  './src/content/motivasi.js',
   './src/content/review.js',
   './src/content/rmt.js',
   './src/content/stories.js',
