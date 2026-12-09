@@ -25,6 +25,7 @@ JS_FILES = (
     "components/balance2d.js",
     "content/lessons.js",
     "content/motivasi.js",
+    "math/latex.js",
 )
 
 
@@ -440,3 +441,33 @@ def test_motivasi_changes_daily_and_is_stable(js):
     assert all(
         "-" not in m.replace("pelan-pelan", "").replace("benar-benar", "") for m in js("MOTIVASI")
     )
+
+
+# ---------- LaTeX dari jawaban AI → simbol Unicode ----------
+@pytest.mark.parametrize(
+    ("src", "out"),
+    [
+        (r"$2x + 3 \leq 11$", "2x + 3 ≤ 11"),
+        (r"\( x \geq -4 \)", "x ≥ −4"),
+        (r"$x \neq 0$ dan $3 \times 4 \div 2$", "x ≠ 0 dan 3 × 4 ÷ 2"),
+        (r"$\frac{12}{3} = 4$", "12/3 = 4"),
+        (r"$\frac{x + 1}{2}$", "(x + 1)/2"),
+        (r"$\frac{\frac{1}{2}}{3}$", "(1/2)/3"),
+        (r"$\left( x - 3 \right)$", "( x − 3 )"),
+        (r"$\{x \mid x < 5, x \in \mathbb{R}\}$", "{x | x < 5, x ∈ R}"),
+        (r"$\text{Jadi } x = 7$", "Jadi x = 7"),
+        (r"$x^2$", "x²"),
+        ("x <= 3 atau x >= 5", "x ≤ 3 atau x ≥ 5"),
+        ("2x - 6 = 10, jadi x = -3 (cek: (-3))", "2x − 6 = 10, jadi x = −3 (cek: (−3))"),
+    ],
+)
+def test_latex_to_text(js, src, out):
+    assert js(f"latexToText({json.dumps(src)})") == out
+
+
+def test_latex_to_text_keeps_plain_text(js):
+    # kata berhubung, daftar berpoin, dan teks biasa tidak boleh berubah
+    for s in ["kata-kata", "- langkah pertama", "- 3 apel", "Halo!", "Rp5.000", "1-3 menit"]:
+        assert js(f"latexToText({json.dumps(s)})") == s
+    assert js(f"latexToText({json.dumps(chr(92) + 'left(x' + chr(92) + 'right)')})") == "(x)"
+    assert js("latexToText(null)") == ""

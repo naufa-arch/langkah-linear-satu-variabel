@@ -1,15 +1,16 @@
 // Menampilkan teks jawaban AI dengan aman: semua HTML di-escape dulu, lalu hanya **tebal**,
 // *miring*, daftar bernomor/berpoin, dan baris baru yang diubah menjadi tag.
+// LaTeX sederhana (\leq, \frac{a}{b}, $...$) lebih dulu diubah menjadi simbol Unicode (DESIGN §2.2).
 import { esc } from './dom.js';
+import { latexToText } from '../math/latex.js';
 
 const inline = (s) => s
   .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
   .replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,!?:;]|$)/g, '$1<i>$2</i>')
-  .replace(/`([^`]+)`/g, '<code>$1</code>')
-  .replace(/\$+([^$]+)\$+/g, '$1'); // buang tanda LaTeX $...$ bila ada
+  .replace(/`([^`]+)`/g, '<code>$1</code>');
 
 export function renderMd(text) {
-  const lines = esc(String(text || '')).replace(/\r/g, '').split('\n');
+  const lines = esc(latexToText(String(text || '').replace(/\r/g, ''))).split('\n');
   const out = [];
   let list = null;
   const close = () => { if (list) { out.push(`</${list}>`); list = null; } };

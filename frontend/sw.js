@@ -52,6 +52,7 @@ const PRECACHE = [
   './src/lib/sync.js',
   './src/lib/tween.js',
   './src/main.js',
+  './src/math/latex.js',
   './src/math/linear.js',
   './src/math/practice.js',
   './src/math/progress.js',

@@ -163,3 +163,10 @@ def test_error_message_explains_provider_400() -> None:
     other = ai_client._error_message(res(400, "Invalid value at 'generation_config'"))
     assert "kode 400" in other and "generation_config" in other
     assert ai_client._error_message(httpx.Response(400, text="", request=req)).endswith("kode 400.")
+
+
+def test_system_prompt_manages_cognitive_load() -> None:
+    p = system_prompt("tanya")
+    for kata in ("Intrinsik", "Ekstrinsik", "Germane", "maksimal 90 kata", "SATU pertanyaan"):
+        assert kata in p
+    assert "LaTeX" in p  # AI dilarang memakai LaTeX; sisanya diubah frontend (math/latex.js)

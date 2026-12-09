@@ -233,6 +233,21 @@ details.module > .acts { padding: 0 14px 12px; }
 .ctx .t { flex: 1; min-width: 0; }
 .ctx button { border: 0; background: none; color: var(--muted); width: 40px; height: 40px; cursor: pointer; display: grid; place-items: center; }
 
+/* tutor v1.1: mode berupa kisi (tidak terpotong di HP), baris status, galat dengan "Coba lagi" */
+.modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.modes button { min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); font: 700 14px/1.2 var(--font); text-align: left; cursor: pointer; }
+.modes button .ico { color: var(--primary); }
+.modes button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.modes button[aria-pressed="true"] .ico { color: var(--on-primary); }
+.modes button:focus-visible, .linkbtn:focus-visible, .suggest button:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
+@media (min-width: 560px) { .modes { grid-template-columns: repeat(4, 1fr); } }
+.tutor-status { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13.5px; color: var(--muted); }
+.linkbtn { border: 0; background: none; padding: 0 0 0 4px; color: var(--primary); font-family: var(--font); font-size: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; min-height: 32px; }
+.bubble.thinking { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14.5px; }
+.bubble.note { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; }
+.suggest > .small { width: 100%; }
+.tutor .chat { min-height: 120px; }
+
 /* ---------- RMT ---------- */
 .rmt-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
 .rmt-steps span { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--muted); text-align: center; }
