@@ -28,7 +28,8 @@ Disusun agar selaras dengan model pengembangan (misalnya ADDIE). Sesuaikan jika 
 | S7 ◐ | Backend: login peneliti, kelas, ekspor CSV, ringkasan pandas; frontend: F10 dasbor peneliti | ✅ login JWT, rekap per kelas, penskoran rubrik + saran AI, 3 ekspor CSV (;) · ⬜ uji buka di Excel |
 | S8 | Poles: aksesibilitas, mode gelap, Lighthouse, keamanan (CORS, rate limit), uji di HP nyata | Lolos anggaran kinerja & daftar cek keamanan |
 
-| v1.0 ✅ | Tampilan baru (dasbor, navigasi bawah, lencana), Tutor AI (DeepSeek/Gemini) berbasis RMT, 6 Langkah Berpikir RMT, Pembahasan bertahap, Evaluasi literasi, Hasil belajar, Profil, Capacitor Android | ✅ 73 tes lulus · ⬜ build APK di laptop dengan Android Studio · ⬜ uji di HP nyata |
+| v1.0 ✅ | Tampilan baru (dasbor, navigasi bawah, lencana), Tutor AI (DeepSeek/Gemini) berbasis RMT, 6 Langkah Berpikir RMT, Pembahasan bertahap, Evaluasi literasi, Hasil belajar, Profil, Capacitor Android | ✅ 73 tes lulus · ✅ APK otomatis via GitHub Actions · ⬜ uji di HP nyata |
+| v1.1 ✅ | Sidebar di laptop + beranda 2 kolom (Terakhir dipelajari, Rekomendasi, motivasi, peta bisa dibuka-tutup); Tutor AI ringkas sesuai CLT + status/Coba lagi + LaTeX→simbol; Latihan tidak terpotong; cache peramban dicek ulang | ✅ 95 tes lulus · ✅ 20 halaman × 3 lebar tanpa error console · ⬜ uji di HP nyata |
 
 ## Fase 3 — Validasi & Uji Coba (Implementasi)
 - [ ] Validasi ahli materi & ahli media (lembar validasi)
