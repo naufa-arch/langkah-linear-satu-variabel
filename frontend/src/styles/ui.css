@@ -303,6 +303,7 @@ table.data td button { min-height: 36px; }
 .score-row .sbtn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 .score-row .sugg { font-size: 12.5px; color: var(--teal); font-weight: 700; }
 .wide-screen main#app { max-width: 980px; }
+body.wide-screen, body.wide-screen.wide { --main-w: 980px; }
 
 /* ---------- lain-lain ---------- */
 .toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + 20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 14px; font-size: 15px; box-shadow: var(--shadow); animation: rise .25s both; max-width: calc(100% - 32px); }
