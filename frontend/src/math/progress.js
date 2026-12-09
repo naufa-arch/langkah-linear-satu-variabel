@@ -75,6 +75,12 @@ export function moduleProgress(modules, progress, actId) {
   return { id: m.id, title: m.title, done, total: ready.length, pct: ready.length ? Math.round((100 * done) / ready.length) : 0 };
 }
 
+// Lencana yang baru terbuka: sudah diraih tetapi belum pernah diberitahukan (seenIds).
+export function newBadges(list, seenIds) {
+  const seen = new Set(seenIds || []);
+  return list.filter((b) => b.earned && !seen.has(b.id));
+}
+
 // Lencana pencapaian. ctx = { progress, stats, streak, attempts, aiCount, rmtDone }
 export function badges(ctx) {
   const p = ctx.progress || {};

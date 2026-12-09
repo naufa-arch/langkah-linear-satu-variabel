@@ -307,6 +307,14 @@ body.wide-screen, body.wide-screen.wide { --main-w: 980px; }
 
 /* ---------- lain-lain ---------- */
 .toast { position: fixed; left: 50%; bottom: calc(var(--nav-h) + 20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50; background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 14px; font-size: 15px; box-shadow: var(--shadow); animation: rise .25s both; max-width: calc(100% - 32px); }
+/* pemberitahuan lencana baru: di atas (tidak bertabrakan dengan toast bawah), bisa diketuk → Hasil */
+.badge-toast { position: fixed; left: 50%; top: calc(72px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 32px); padding: 10px 18px 10px 10px; border-radius: 18px; background: var(--surface); color: var(--text); text-decoration: none; border: 1.5px solid var(--gold); box-shadow: var(--shadow); animation: drop .35s cubic-bezier(.2, .8, .2, 1) both; }
+.badge-toast .b-ic { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #F6C453, #E8902A); animation: pop .5s .15s both; }
+.badge-toast span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
+.badge-toast small { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--gold); }
+.badge-toast b { font-size: 16px; }
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (min-width: 1024px) { body.has-nav .badge-toast { left: calc(50% + var(--side-w) / 2); } }
 .empty-state { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 24px 12px; color: var(--muted); }
 .empty-state .ico { color: var(--primary); opacity: .7; }
 .timeline { list-style: none; margin: 0; padding: 0 0 0 6px; display: flex; flex-direction: column; }

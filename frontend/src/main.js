@@ -3,6 +3,7 @@
 import * as store from './lib/store.js';
 import { cancelAll, setRender } from './lib/tween.js';
 import * as sync from './lib/sync.js';
+import * as badgewatch from './lib/badgewatch.js';
 import { isNative } from './config.js';
 
 const ROUTES = {
@@ -92,6 +93,7 @@ window.addEventListener('langkah:prefs', applyPrefs);
 applyPrefs();
 navigate();
 sync.start();
+badgewatch.start();
 
 if (isNative()) {
   document.documentElement.classList.add('native');

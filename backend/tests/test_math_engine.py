@@ -471,3 +471,16 @@ def test_latex_to_text_keeps_plain_text(js):
         assert js(f"latexToText({json.dumps(s)})") == s
     assert js(f"latexToText({json.dumps(chr(92) + 'left(x' + chr(92) + 'right)')})") == "(x)"
     assert js("latexToText(null)") == ""
+
+
+def test_new_badges_only_unseen_earned(js):
+    lst = json.dumps(
+        [
+            {"id": "a", "earned": True},
+            {"id": "b", "earned": True},
+            {"id": "c", "earned": False},
+        ]
+    )
+    assert [b["id"] for b in js(f"newBadges({lst}, ['a'])")] == ["b"]
+    assert js(f"newBadges({lst}, ['a', 'b'])") == []
+    assert [b["id"] for b in js(f"newBadges({lst}, null)")] == ["a", "b"]
